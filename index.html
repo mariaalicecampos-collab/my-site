@@ -1,26 +1,265 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Acessibilidade nas escolas</title>
-    </head>
-    <body>
-        <h1>Acessibilidade na Escola</h1>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola Acessível | Portal de Transparência e Mapeamento de Acessibilidade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        <p>Meu site é sobre acessebilidade na escola.
-     O objetivo desse site é mostrar a página de escolas 
-  onde pessoas podem anonimamente reclamar de necessidades
-     que a escola não provem.Como corrimoẽs, calçadas, 
-            banheiros acessíveis e higiene. </p>
+    <div class="top-accessibility-bar" aria-label="Controles de Acessibilidade">
+        <div class="container accessibility-flex">
+            <span class="acc-title">Ferramentas de Acessibilidade:</span>
+            <div class="acc-controls">
+                <button id="btn-font-increase" aria-label="Aumentar Fonte">A+</button>
+                <button id="btn-font-decrease" aria-label="Diminuir Fonte">A-</button>
+                <button id="btn-contrast-toggle" aria-label="Alternar Alto Contraste">◐ Alto Contraste</button>
+            </div>
+        </div>
+    </div>
 
-            <p>Para ter um envolvimento dos alunos
-             em projetos de obras de escolas,
-             esse site irá dar uma oportunidade
-              onde poderá ser reclamado obras 
-             necessárias em escolas que não estão
-               presentes nela, um reclame-aqui
-                 de escolas super anônimo! </p>
-    
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <span class="logo-icon">♿</span>
+                <span>Escola<strong>Acessível</strong></span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#hero">Início</a>
+                <a href="#plataforma">Consulta & Denúncia</a>
+                <a href="#sobre">Nossa Missão</a>
+                <a href="#faq">Dúvidas Frequentes</a>
+            </nav>
+            <a href="#plataforma" class="btn btn-primary nav-cta">Reportar Falta de Acessibilidade</a>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">Transformando a Educação Inclusiva</span>
+                <h1>Por escolas com infraestrutura digna e acessível para todos</h1>
+                <p>Pesquise a situação de acessibilidade da sua escola, fiscalize condições de higiene, corrimões e rampas, e reporte inadequações para fiscalização pública rápida e eficaz.</p>
+                <div class="hero-actions">
+                    <a href="#plataforma" class="btn btn-primary">Pesquisar ou Denunciar Escola</a>
+                    <a href="#sobre" class="btn btn-secondary">Conheça os Direitos</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>+1.200</strong>
+                        <span>Escolas Mapeadas</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>89%</strong>
+                        <span>Demandas Atendidas</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>100%</strong>
+                        <span>Plataforma Gratuita</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-card">
+                <div class="card-header">
+                    <h3>Status de Acessibilidade</h3>
+                    <p>Monitore obras e adequações estruturais em tempo real nas redes públicas e privadas.</p>
+                </div>
+                <div class="card-body">
+                    <div class="status-indicator-box">
+                        <span class="status-dot green"></span>
+                        <div>
+                            <strong>Adequação Confirmada</strong>
+                            <p>Corrimões duplos, banheiros adaptados e sinalização tátil verificados.</p>
+                        </div>
+                    </div>
+                    <div class="status-indicator-box">
+                        <span class="status-dot amber"></span>
+                        <div>
+                            <strong>Em Processo de Obras</strong>
+                            <p>Instalação de rampas e reformulação de saneamento básico em andamento.</p>
+                        </div>
+                    </div>
+                    <div class="status-indicator-box">
+                        <span class="status-dot red"></span>
+                        <div>
+                            <strong>Denúncia Ativa (Pendente)</strong>
+                            <p>Falta de higiene ou barreira arquitetônica grave reportada pela comunidade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="plataforma" class="platform-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Central de Mapeamento e Relatos da Comunidade</h2>
+                <p>Navegue pelas abas abaixo para consultar unidades escolares, registrar novas denúncias ou acompanhar auditorias.</p>
+            </div>
+
+            <div class="tab-buttons" role="tablist">
+                <button class="tab-btn active" data-tab="tab-busca" role="tab" aria-selected="true">🔍 Buscar Escolas</button>
+                <button class="tab-btn" data-tab="tab-reportar" role="tab" aria-selected="false">📢 Reportar Problema</button>
+                <button class="tab-btn" data-tab="tab-depoimentos" role="tab" aria-selected="false">💬 Relatos Verificados</button>
+            </div>
+
+            <div id="tab-busca" class="tab-content active" role="tabpanel">
+                <div class="filter-bar">
+                    <input type="text" id="input-search" placeholder="Digite o nome da escola ou bairro..." aria-label="Pesquisar escola">
+                    <select id="select-status" aria-label="Filtrar por Status">
+                        <option value="todos">Todos os Status</option>
+                        <option value="Concluído">Confirmada (Acessível)</option>
+                        <option value="Em Processo">Em Processo de Obras</option>
+                        <option value="Pendente">Irregularidades Reportadas</option>
+                    </select>
+                </div>
+                <div class="schools-grid" id="schools-container">
+                    </div>
+            </div>
+
+            <div id="tab-reportar" class="tab-content" role="tabpanel">
+                <div class="report-form-container">
+                    <div class="form-intro">
+                        <h3>Registrar Relato ou Inadequação Estrutural</h3>
+                        <p>Suas informações ajudam órgãos de fiscalização e a comunidade a cobrarem melhorias em acessibilidade e higiene escolar.</p>
+                    </div>
+                    <form id="report-form">
+                        <div class="form-group-grid">
+                            <div class="form-group">
+                                <label for="nome-escola">Nome da Escola / Instituição *</label>
+                                <input type="text" id="nome-escola" required placeholder="Ex: Escola Estadual Machado de Assis">
+                            </div>
+                            <div class="form-group">
+                                <label for="cidade-bairro">Cidade / Bairro *</label>
+                                <input type="text" id="cidade-bairro" required placeholder="Ex: Curitiba - Centro">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categoria-problema">Tipo de Inadequação *</label>
+                            <select id="categoria-problema" required>
+                                <option value="">Selecione uma categoria...</option>
+                                <option value="Higiene e Saneamento">Falta de Higiene / Saneamento / Banheiros Inacessíveis</option>
+                                <option value="Ausência de Corrimão/Rampa">Ausência de Corrimões, Rampas ou Elevador</option>
+                                <option value="Piso Tátil e Sinalização">Ausência de Piso Tátil ou Sinalização em Braille</option>
+                                <option value="Barreira Arquitetônica">Barreiras de Acesso (Portas estreitas, calçadas esburacadas)</option>
+                                <option value="Outros">Outras Inadequações</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricao-relato">Descrição Detalhada do Problema *</label>
+                            <textarea id="descricao-relato" rows="4" required placeholder="Descreva a situação constatada e o impacto na rotina dos alunos ou visitantes..."></textarea>
+                        </div>
+
+                        <div class="form-group-grid">
+                            <div class="form-group">
+                                <label for="status-obra">Situação Atual Observada</label>
+                                <select id="status-obra">
+                                    <option value="Pendente">Pendente / Sem Nenhuma Obra</option>
+                                    <option value="Em Processo">Em Processo (Obra Parada ou Incompleta)</option>
+                                    <option value="Concluído">Concluído (Necessita Verificação de Qualidade)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="email-contato">Seu E-mail (Opcional - Mantido em sigilo)</label>
+                                <input type="email" id="email-contato" placeholder="seuemail@exemplo.com">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">Enviar Relato para Fiscalização</button>
+                    </form>
+                    <div id="form-message" class="form-message-box" style="display:none;"></div>
+                </div>
+            </div>
+
+            <div id="tab-depoimentos" class="tab-content" role="tabpanel">
+                <div class="carousel-wrapper">
+                    <div class="carousel-container" id="carousel-container">
+                        </div>
+                    <div class="carousel-controls">
+                        <button id="prev-btn" class="carousel-nav-btn" aria-label="Depoimento Anterior">❮</button>
+                        <div class="carousel-dots" id="carousel-dots"></div>
+                        <button id="next-btn" class="carousel-nav-btn" aria-label="Próximo Depoimento">❯</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="mission-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Pilares de Uma Escola Inclusiva e Segura</h2>
+                <p>Nossa plataforma se apoia nas diretrizes da NBR 9050 para assegurar cidadania a todos os estudantes.</p>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">♿</div>
+                    <h3>Mobilidade Sem Barreiras</h3>
+                    <p>Rampas com inclinação correta, corrimões duplos em dois níveis e portas com largura mínima de 80cm para livre circulação.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">🧼</div>
+                    <h3>Higiene e Sanidade</h3>
+                    <p>Banheiros adaptados com barras de apoio higienizadas, torneiras de alavanca e limpeza diária garantida.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">👁️</div>
+                    <h3>Sinalização Tátil e Sonora</h3>
+                    <p>Piso tátil direcional e de alerta, somatório de mapas táteis e identificação visual de alto contraste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Perguntas Frequentes sobre Acessibilidade Escolar</h2>
+                <p>Entenda a legislação e como a comunidade pode transformar a infraestrutura das escolas.</p>
+            </div>
+            <div class="accordion-container" id="accordion-container">
+                </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo">
+                    <span>♿ Escola<strong>Acessível</strong></span>
+                </a>
+                <p>Plataforma comunitária e independente dedicada ao mapeamento e fiscalização da acessibilidade e higiene nas instituições de ensino.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#plataforma">Buscar Escolas</a></li>
+                    <li><a href="#plataforma">Fazer Denúncia</a></li>
+                    <li><a href="#faq">Legislação e Direitos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legislação Relevante</h4>
+                <ul>
+                    <li>Lei Brasileira de Inclusão (Lei nº 13.146)</li>
+                    <li>Norma ABNT NBR 9050</li>
+                    <li>CF/88 - Direito Universal à Educação</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Escola Acessível. Todos os direitos reservados. Foco em Acessibilidade e Transparência Publica.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
